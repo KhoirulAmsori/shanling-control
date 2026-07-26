@@ -35,7 +35,7 @@ class ProjectTests(unittest.TestCase):
     def test_required_project_files_exist(self) -> None:
         for name in (
             "README.md", "PROTOCOL.md", "CHANGELOG.md", "LICENSE",
-            "shanling_control/app.py", "shanling_control/drivers.py",
+            "shanling_control/app.py", "shanling_control/drivers/__init__.py",
             "shanling_control/translation_catalog.py",
             "scripts/update-catalog-markers.py",
             "po/ru.po",
@@ -62,7 +62,7 @@ class ProjectTests(unittest.TestCase):
                 continue
             inspected.append(path)
             self.assertNotIn("\t", path.read_text(encoding="utf-8"), str(path))
-        self.assertTrue(any(path.name == "drivers.py" for path in inspected))
+        self.assertTrue(any(path.name == "base.py" for path in inspected))
         self.assertFalse(any(".venv" in path.parts for path in inspected))
 
     def test_catalog_markers_script_matches_committed_catalog(self) -> None:
