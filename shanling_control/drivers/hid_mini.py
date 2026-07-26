@@ -19,7 +19,15 @@ from .base import (
     range_setting,
     readonly_setting,
 )
-from .bulk8 import UA_MINI_FILTER_RAW, UA_MINI_FILTERS
+
+UA_MINI_FILTERS = (
+    EnumChoice(0, "Fast roll-off"),
+    EnumChoice(1, "Slow roll-off"),
+    EnumChoice(2, "Low-latency fast roll-off"),
+    EnumChoice(3, "Low-latency slow roll-off"),
+    EnumChoice(4, "Non-oversampling / bypass"),
+)
+UA_MINI_FILTER_RAW = (1, 2, 4, 32, 64)
 
 
 class UAMiniDriver(DeviceDriver):

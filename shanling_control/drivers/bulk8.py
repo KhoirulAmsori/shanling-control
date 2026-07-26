@@ -317,17 +317,3 @@ class EH3Driver(EightByteBulkDriver):
         return self.read_state()
 
 
-# ---------------------------------------------------------------------------
-# UA Mini: HID SET_REPORT + interrupt-IN protocol
-
-
-UA_MINI_FILTERS = (
-    EnumChoice(0, "Fast roll-off"),
-    EnumChoice(1, "Slow roll-off"),
-    EnumChoice(2, "Low-latency fast roll-off"),
-    EnumChoice(3, "Low-latency slow roll-off"),
-    EnumChoice(4, "Non-oversampling / bypass"),
-)
-UA_MINI_FILTER_RAW = (1, 2, 4, 32, 64)
-
-
