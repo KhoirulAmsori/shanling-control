@@ -17,9 +17,9 @@ except ModuleNotFoundError:
 
     install()
 
-from device_model import DetectedDevice  # noqa: E402
-from device_registry import PROFILES  # noqa: E402
-from drivers import create_driver  # noqa: E402
+from shanling_control.device_model import DetectedDevice  # noqa: E402
+from shanling_control.device_registry import PROFILES  # noqa: E402
+from shanling_control.drivers import create_driver  # noqa: E402
 
 
 def fake_device(profile):
@@ -49,7 +49,7 @@ def main() -> int:
             driver.close()
 
     strings.discard("")
-    destination = ROOT / "translation_catalog.py"
+    destination = ROOT / "shanling_control" / "translation_catalog.py"
     lines = [
         '"""Generated gettext markers for data-driven UI strings. Do not edit."""',
         "",

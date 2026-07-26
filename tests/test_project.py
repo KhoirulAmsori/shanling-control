@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import subprocess
+import sys
 import unittest
 
 
@@ -58,6 +59,23 @@ class ProjectTests(unittest.TestCase):
             self.assertNotIn("\t", path.read_text(encoding="utf-8"), str(path))
         self.assertTrue(any(path.name == "drivers.py" for path in inspected))
         self.assertFalse(any(".venv" in path.parts for path in inspected))
+
+    def test_catalog_markers_script_matches_committed_catalog(self) -> None:
+        destination = ROOT / "shanling_control" / "translation_catalog.py"
+        original = destination.read_text(encoding="utf-8")
+        try:
+            completed = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "update-catalog-markers.py")],
+                capture_output=True,
+                text=True,
+                check=False,
+                cwd=ROOT,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            generated = destination.read_text(encoding="utf-8")
+        finally:
+            destination.write_text(original, encoding="utf-8")
+        self.assertEqual(generated, original)
 
 
 if __name__ == "__main__":
