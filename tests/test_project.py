@@ -18,7 +18,8 @@ class ProjectTests(unittest.TestCase):
             compile(path.read_text(encoding="utf-8"), str(path), "exec")
 
     def test_shell_scripts_parse(self) -> None:
-        scripts = [ROOT / "run.sh", *sorted((ROOT / "scripts").glob("*.sh"))]
+        scripts = sorted((ROOT / "scripts").glob("*.sh"))
+        self.assertTrue(scripts, "no shell scripts were found")
         completed = subprocess.run(
             ["bash", "-n", *map(str, scripts)],
             capture_output=True,
@@ -26,6 +27,10 @@ class ProjectTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
+
+    def test_portable_launcher_is_gone(self) -> None:
+        self.assertFalse((ROOT / "run.sh").exists())
+        self.assertFalse((ROOT / "requirements.txt").exists())
 
     def test_required_project_files_exist(self) -> None:
         for name in (
@@ -62,8 +67,10 @@ class ProjectTests(unittest.TestCase):
 
     def test_catalog_markers_script_matches_committed_catalog(self) -> None:
         destination = ROOT / "shanling_control" / "translation_catalog.py"
+        stray_root_catalog = ROOT / "translation_catalog.py"
         original = destination.read_text(encoding="utf-8")
         try:
+            destination.unlink()
             completed = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / "update-catalog-markers.py")],
                 capture_output=True,
@@ -72,9 +79,13 @@ class ProjectTests(unittest.TestCase):
                 cwd=ROOT,
             )
             self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertTrue(destination.is_file())
             generated = destination.read_text(encoding="utf-8")
+            self.assertFalse(stray_root_catalog.exists())
         finally:
             destination.write_text(original, encoding="utf-8")
+            if stray_root_catalog.exists():
+                stray_root_catalog.unlink()
         self.assertEqual(generated, original)
 
 
