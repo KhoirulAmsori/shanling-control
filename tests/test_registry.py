@@ -4,8 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from app_meta import USB_VENDOR_ID
-from device_registry import PROFILES, discover_supported_devices, match_profile
+from shanling_control import USB_VENDOR_ID
+from shanling_control.device_registry import PROFILES, discover_supported_devices, match_profile
 
 
 class RegistryTests(unittest.TestCase):

@@ -29,24 +29,22 @@ class ProjectTests(unittest.TestCase):
     def test_required_project_files_exist(self) -> None:
         for name in (
             "README.md", "PROTOCOL.md", "CHANGELOG.md", "LICENSE",
-            "requirements.txt", "run.sh", "shanling_control.py", "drivers.py",
-            "translation_catalog.py", "scripts/update-catalog-markers.py",
-            "locale/ru/LC_MESSAGES/shanling-usb-control.mo",
+            "shanling_control/app.py", "shanling_control/drivers.py",
+            "shanling_control/translation_catalog.py",
+            "scripts/update-catalog-markers.py",
+            "po/ru.po",
         ):
             self.assertTrue((ROOT / name).is_file(), name)
 
-    def test_launcher_handles_language_before_starting_python(self) -> None:
-        launcher = (ROOT / "run.sh").read_text(encoding="utf-8")
-        self.assertIn("--language)", launcher)
-        self.assertIn("SHANLING_CONTROL_LANGUAGE", launcher)
-        source = (ROOT / "shanling_control.py").read_text(encoding="utf-8")
+    def test_language_is_applied_before_the_catalog_is_imported(self) -> None:
+        source = (ROOT / "shanling_control" / "app.py").read_text(encoding="utf-8")
         self.assertLess(
             source.index("sys.argv = _consume_language_argument(sys.argv)"),
-            source.index("from i18n import _"),
+            source.index("from .i18n import _"),
         )
 
     def test_async_driver_lifetime_guards_are_present(self) -> None:
-        source = (ROOT / "shanling_control.py").read_text(encoding="utf-8")
+        source = (ROOT / "shanling_control" / "app.py").read_text(encoding="utf-8")
         self.assertIn("_retired_drivers", source)
         self.assertIn("key not in self._pending_values", source)
         self.assertIn('kind == "initial"', source)

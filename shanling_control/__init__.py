@@ -1,4 +1,8 @@
-"""Application metadata shared by the launcher, UI and tests."""
+"""Shanling Control: metadata constants shared by the UI, packaging and tests.
+
+This module must stay import-cheap and dependency-free. ``pyproject.toml`` reads
+``APP_VERSION`` from it at build time, so it must never import ``gi`` or ``usb``.
+"""
 
 from __future__ import annotations
 

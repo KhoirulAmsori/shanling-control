@@ -22,8 +22,8 @@ import time
 from threading import Event
 from typing import Final, Iterable
 
-from device_model import DetectedDevice
-from i18n import _
+from .device_model import DetectedDevice
+from .i18n import _
 
 USB_CHARACTER_MAJOR: Final[int] = 189
 USB_ADDRESSES_PER_BUS: Final[int] = 128

@@ -18,7 +18,7 @@ from typing import Any, ClassVar, Final
 
 import usb.core
 
-from device_model import (
+from .device_model import (
     DetectedDevice,
     DeviceProtocolError,
     DeviceSnapshot,
@@ -28,7 +28,7 @@ from device_model import (
     SettingKind,
     SettingSpec,
 )
-from usb_transport import (
+from .usb_transport import (
     ClaimedEndpointTransport,
     HIDControlInterruptTransport,
     VendorControlTransport,

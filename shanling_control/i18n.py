@@ -7,7 +7,7 @@ import locale
 import os
 from pathlib import Path
 
-from app_meta import GETTEXT_DOMAIN
+from . import GETTEXT_DOMAIN
 
 _LOCALE_DIR = Path(__file__).resolve().parent / "locale"
 

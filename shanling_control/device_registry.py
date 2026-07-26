@@ -6,8 +6,8 @@ from pathlib import Path
 import re
 from typing import Iterable
 
-from app_meta import USB_VENDOR_ID
-from device_model import DetectedDevice, DeviceProfile
+from . import USB_VENDOR_ID
+from .device_model import DetectedDevice, DeviceProfile
 
 SYSFS_USB_ROOT = Path("/sys/bus/usb/devices")
 

@@ -40,8 +40,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-from app_meta import APP_ID, APP_NAME, APP_VERSION, PROJECT_URL  # noqa: E402
-from device_model import (  # noqa: E402
+from . import APP_ID, APP_NAME, APP_VERSION, PROJECT_URL  # noqa: E402
+from .device_model import (  # noqa: E402
     DetectedDevice,
     DeviceBusyError,
     DeviceError,
@@ -53,13 +53,13 @@ from device_model import (  # noqa: E402
     SettingKind,
     SettingSpec,
 )
-from device_registry import (  # noqa: E402
+from .device_registry import (  # noqa: E402
     discover_supported_devices,
     supported_device_summary,
 )
-from drivers import DeviceDriver, create_driver  # noqa: E402
-from i18n import _  # noqa: E402
-from usb_access import (  # noqa: E402
+from .drivers import DeviceDriver, create_driver  # noqa: E402
+from .i18n import _  # noqa: E402
+from .usb_access import (  # noqa: E402
     USBAccessCancelledError,
     USBAccessError,
     grant_temporary_access,

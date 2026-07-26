@@ -4,9 +4,9 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 PYTHON_BIN="${PYTHON_BIN:-python3}"
-VERSION="$($PYTHON_BIN -c 'from app_meta import APP_VERSION; print(APP_VERSION)')"
+VERSION="$($PYTHON_BIN -c 'from shanling_control import APP_VERSION; print(APP_VERSION)')"
 "$PYTHON_BIN" scripts/update-catalog-markers.py
-SOURCES=(shanling_control.py translation_catalog.py usb_transport.py device_registry.py device_model.py usb_access.py i18n.py)
+SOURCES=(shanling_control/app.py shanling_control/translation_catalog.py shanling_control/usb_transport.py shanling_control/device_registry.py shanling_control/device_model.py shanling_control/usb_access.py shanling_control/i18n.py)
 
 if command -v xgettext >/dev/null 2>&1; then
   xgettext \

@@ -10,7 +10,7 @@ from typing import Callable
 import usb.core
 import usb.util
 
-from device_model import (
+from .device_model import (
     DetectedDevice,
     DeviceBackendError,
     DeviceBusyError,
