@@ -45,8 +45,9 @@ outside the ranges used by Eddict Player.
 - UA5 firmware-revision auto-detection;
 - PolicyKit button for temporary access to the exact USB node;
 - local `.venv` containing PyUSB; no system-wide Python packages;
-- English by default, a complete Russian catalog, and gettext-ready
-  localization for both static and model-specific controls.
+- follows the system locale (falling back to English when no catalog
+  matches), a complete Russian catalog, and gettext-ready localization for
+  both static and model-specific controls.
 
 ## Run on Fedora
 
