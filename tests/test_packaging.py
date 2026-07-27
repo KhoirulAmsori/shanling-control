@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -136,7 +136,9 @@ class DesktopAssetTests(unittest.TestCase):
         from shanling_control import APP_ID
 
         text = (ROOT / "data" / f"{APP_ID}.desktop").read_text(encoding="utf-8")
-        line = next(l for l in text.splitlines() if l.startswith("Categories="))
+        line = next(
+            entry for entry in text.splitlines() if entry.startswith("Categories=")
+        )
         entries = [e for e in line.split("=", 1)[1].split(";") if e]
         main = {
             "AudioVideo", "Audio", "Video", "Development", "Education", "Game",

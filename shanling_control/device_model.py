@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 
 class SettingKind(str, Enum):
@@ -111,7 +112,7 @@ class DeviceSnapshot:
     raw_frames: tuple[bytes, ...] = ()
     readback: bool = True
 
-    def merged(self, updates: Mapping[str, int | str]) -> "DeviceSnapshot":
+    def merged(self, updates: Mapping[str, int | str]) -> DeviceSnapshot:
         values = dict(self.values)
         values.update(updates)
         return DeviceSnapshot(

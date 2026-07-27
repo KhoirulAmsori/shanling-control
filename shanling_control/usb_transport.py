@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import errno
-from threading import RLock
 import time
-from typing import Callable
+from threading import RLock
 
 import usb.core
 import usb.util
@@ -233,7 +232,7 @@ class ClaimedEndpointTransport(USBTransport):
             return device, self._endpoint_in, self._endpoint_out
         try:
             configuration = device.get_active_configuration()
-        except usb.core.USBError as error:
+        except usb.core.USBError:
             try:
                 device.set_configuration()
                 configuration = device.get_active_configuration()

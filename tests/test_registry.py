@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from shanling_control import USB_VENDOR_ID
 from shanling_control.device_registry import PROFILES, discover_supported_devices, match_profile

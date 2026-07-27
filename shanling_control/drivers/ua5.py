@@ -221,7 +221,9 @@ class UA5AutoDriver(DeviceDriver):
                 old.read_state()
             except (DeviceProtocolError, DeviceTimeoutError, DeviceTransientError):
                 old.close()
-                raise new_error
+                # Report the newer-protocol failure: the old-protocol probe
+                # is only a fallback and its error is not the useful one.
+                raise new_error from None
             self.delegate = old
         else:
             self.delegate = new

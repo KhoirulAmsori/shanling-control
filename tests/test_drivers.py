@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from collections import deque
 import ast
-from pathlib import Path
 import unittest
+from collections import deque
+from pathlib import Path
 
 from tests._usb_stub import install
 
@@ -13,17 +13,17 @@ from shanling_control.device_model import DetectedDevice, DeviceProfile  # noqa:
 from shanling_control.device_registry import PROFILES  # noqa: E402
 from shanling_control.drivers import (  # noqa: E402
     DRIVER_CLASSES,
-    EH3Driver,
     EH3_FILTERS,
+    PLAY_MODES,
+    UA1S_FILTERS,
+    UA4_FILTERS,
+    EH3Driver,
     H0Driver,
     H7Driver,
-    PLAY_MODES,
     UA1IIDriver,
-    UA1S_FILTERS,
     UA2Driver,
     UA3NewDriver,
     UA4Driver,
-    UA4_FILTERS,
     UA5NewDriver,
     UA5OldDriver,
     UA6Driver,
@@ -96,7 +96,8 @@ class DriverTests(unittest.TestCase):
 
     def test_translation_catalog_covers_capability_labels(self) -> None:
         root = Path(__file__).resolve().parents[1]
-        tree = ast.parse((root / "shanling_control" / "translation_catalog.py").read_text(encoding="utf-8"))
+        catalog = root / "shanling_control" / "translation_catalog.py"
+        tree = ast.parse(catalog.read_text(encoding="utf-8"))
         catalog = {
             node.args[0].value
             for node in ast.walk(tree)

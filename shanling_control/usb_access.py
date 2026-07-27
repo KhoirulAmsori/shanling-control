@@ -9,9 +9,7 @@ calling UID read/write access to that one dynamic device node.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import os
-from pathlib import Path
 import pwd
 import re
 import shlex
@@ -19,8 +17,11 @@ import stat
 import subprocess
 import sys
 import time
+from collections.abc import Iterable
+from dataclasses import dataclass
+from pathlib import Path
 from threading import Event
-from typing import Final, Iterable
+from typing import Final
 
 from .device_model import DetectedDevice
 from .i18n import _
@@ -301,7 +302,10 @@ def grant_temporary_access(
 
     path = validate_device_node(detected)
     last_error: OSError | None = None
-    for _ in range(30):
+    # Must not be named `_`: that is the gettext function imported above, and
+    # binding it here would make it a local for this whole function, breaking
+    # every _("...") call in it.
+    for _attempt in range(30):
         last_error = _open_rw_error(path)
         if last_error is None:
             return AccessGrant(str(path), uid, username, _acl_snapshot(path))

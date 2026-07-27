@@ -8,6 +8,11 @@ import types
 
 
 def install() -> None:
+    # Idempotent: more than one test module calls this, and once the stub is
+    # in place find_spec() would raise ValueError on it (the stub modules
+    # carry no __spec__).
+    if "usb" in sys.modules:
+        return
     if importlib.util.find_spec("usb") is not None:
         return
     usb = types.ModuleType("usb")

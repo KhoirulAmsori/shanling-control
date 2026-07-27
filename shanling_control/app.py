@@ -3,13 +3,14 @@
 
 from __future__ import annotations
 
-from concurrent.futures import Future, ThreadPoolExecutor
-from dataclasses import dataclass
 import os
 import sys
 import time
+from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor
+from dataclasses import dataclass
 from threading import Event
-from typing import Any, Callable
+from typing import Any
 
 
 def _consume_language_argument(argv: list[str]) -> list[str]:
@@ -64,7 +65,6 @@ from .usb_access import (  # noqa: E402
     USBAccessError,
     grant_temporary_access,
 )
-
 
 GROUP_ORDER = ("Audio", "Output", "Input", "Display", "Behavior", "Theme color", "Device")
 
