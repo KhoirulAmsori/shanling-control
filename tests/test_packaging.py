@@ -198,3 +198,38 @@ class PyprojectTests(unittest.TestCase):
         source = (ROOT / "shanling_control" / "__init__.py").read_text(encoding="utf-8")
         for forbidden in ("import gi", "import usb", "from gi", "from usb"):
             self.assertNotIn(forbidden, source)
+
+
+class SpecFileTests(unittest.TestCase):
+    def _spec(self) -> str:
+        return (ROOT / "shanling-control.spec").read_text(encoding="utf-8")
+
+    def test_spec_version_matches_the_package(self) -> None:
+        import re
+
+        from shanling_control import APP_VERSION
+
+        match = re.search(r"^Version:\s*(\S+)$", self._spec(), re.MULTILINE)
+        self.assertIsNotNone(match, "the spec has no Version field")
+        self.assertEqual(
+            match.group(1),
+            APP_VERSION,
+            "bump Version in shanling-control.spec and APP_VERSION together",
+        )
+
+    def test_spec_installs_every_data_file(self) -> None:
+        spec = self._spec()
+        for fragment in (
+            "%{_datadir}/applications/%{app_id}.desktop",
+            "%{_metainfodir}/%{app_id}.metainfo.xml",
+            "%{_datadir}/icons/hicolor/scalable/apps/%{app_id}.svg",
+            "%{_datadir}/polkit-1/actions/%{app_id}.policy",
+            "%{_udevrulesdir}/70-%{name}.rules",
+            "%{_libexecdir}/%{name}-authorize",
+        ):
+            self.assertIn(fragment, spec, f"the spec never installs {fragment}")
+
+    def test_spec_requires_the_runtime_dependencies(self) -> None:
+        spec = self._spec()
+        for package in ("python3-pyusb", "python3-gobject", "gtk4", "libadwaita", "acl", "polkit"):
+            self.assertIn(f"Requires:       {package}", spec)
