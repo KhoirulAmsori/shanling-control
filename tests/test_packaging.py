@@ -169,3 +169,32 @@ class DesktopAssetTests(unittest.TestCase):
         document = xml.dom.minidom.parse(str(path))
         self.assertEqual(document.documentElement.tagName, "svg")
         self.assertTrue(document.documentElement.getAttribute("viewBox"))
+
+
+class PyprojectTests(unittest.TestCase):
+    def _pyproject(self) -> dict:
+        import tomllib
+
+        return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+
+    def test_entry_point_targets_the_application_main(self) -> None:
+        scripts = self._pyproject()["project"]["scripts"]
+        self.assertEqual(scripts["shanling-control"], "shanling_control.app:main")
+
+    def test_version_is_read_from_the_package(self) -> None:
+        data = self._pyproject()
+        self.assertIn("version", data["project"]["dynamic"])
+        self.assertEqual(
+            data["tool"]["setuptools"]["dynamic"]["version"]["attr"],
+            "shanling_control.APP_VERSION",
+        )
+
+    def test_both_packages_are_declared(self) -> None:
+        packages = self._pyproject()["tool"]["setuptools"]["packages"]
+        self.assertIn("shanling_control", packages)
+        self.assertIn("shanling_control.drivers", packages)
+
+    def test_metadata_module_stays_import_cheap(self) -> None:
+        source = (ROOT / "shanling_control" / "__init__.py").read_text(encoding="utf-8")
+        for forbidden in ("import gi", "import usb", "from gi", "from usb"):
+            self.assertNotIn(forbidden, source)
