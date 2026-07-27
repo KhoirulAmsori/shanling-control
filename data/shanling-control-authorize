@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/python3 -I
 """Privileged half of the Shanling Control USB authorization.
 
 Started through pkexec. Validates the exact USB character node, re-checks its

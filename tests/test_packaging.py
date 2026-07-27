@@ -64,6 +64,33 @@ class PrivilegedHelperTests(unittest.TestCase):
         ):
             self.assertIn(probe, source, f"the helper lost the {probe!r} check")
 
+    def test_helper_runs_python_in_isolated_mode(self) -> None:
+        """pkexec clears the environment, but not sys.path[0].
+
+        Run as a plain script the interpreter prepends the helper's own
+        directory to sys.path, so a module dropped beside it would be imported
+        by a root process. From a checkout that directory is user-writable.
+        The -I flag restores the isolation the previous `python3 -I -c` form
+        had.
+        """
+
+        helper = ROOT / "data" / "shanling-control-authorize"
+        shebang = helper.read_text(encoding="utf-8").splitlines()[0]
+        self.assertEqual(shebang, "#!/usr/bin/python3 -I")
+
+    def test_policy_does_not_leak_the_graphical_session(self) -> None:
+        """The helper is a console program; it must not keep DISPLAY.
+
+        pkexec retains DISPLAY and XAUTHORITY only when allow_gui is set, a
+        setting its own manual page discourages. The PolicyKit agent draws the
+        authentication dialog, not this helper.
+        """
+
+        policy = (ROOT / "data" / "io.github.pryid.ShanlingControl.policy").read_text(
+            encoding="utf-8"
+        )
+        self.assertNotIn("allow_gui", policy)
+
     def test_policy_points_at_the_installed_helper(self) -> None:
         policy = (ROOT / "data" / "io.github.pryid.ShanlingControl.policy").read_text(
             encoding="utf-8"
