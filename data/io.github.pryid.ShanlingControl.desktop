@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Shanling Control
+Name[ru]=Shanling Control
+GenericName=USB DAC Control
+GenericName[ru]=Управление USB-ЦАП
+Comment=Control supported Shanling USB DACs and headphone amplifiers
+Comment[ru]=Управление поддерживаемыми USB-ЦАП и усилителями Shanling
+Exec=shanling-control
+Icon=io.github.pryid.ShanlingControl
+Terminal=false
+Categories=AudioVideo;Audio;Settings;HardwareSettings;
+Keywords=DAC;USB;audio;amplifier;Shanling;volume;filter;gain;
+Keywords[ru]=ЦАП;USB;звук;усилитель;Shanling;громкость;фильтр;
+StartupNotify=true

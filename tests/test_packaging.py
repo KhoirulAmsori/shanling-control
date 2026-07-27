@@ -106,3 +106,44 @@ class PrivilegedHelperTests(unittest.TestCase):
         xml.dom.minidom.parse(
             str(ROOT / "data" / "io.github.pryid.ShanlingControl.policy")
         )
+
+
+class DesktopAssetTests(unittest.TestCase):
+    def test_all_data_files_exist(self) -> None:
+        from shanling_control import APP_ID
+
+        for name in (
+            f"{APP_ID}.desktop",
+            f"{APP_ID}.metainfo.xml",
+            f"{APP_ID}.svg",
+            f"{APP_ID}.policy",
+            "70-shanling-control.rules",
+            "shanling-control-authorize",
+        ):
+            self.assertTrue((ROOT / "data" / name).is_file(), name)
+
+    def test_desktop_entry_launches_the_installed_binary(self) -> None:
+        from shanling_control import APP_ID, APP_NAME
+
+        text = (ROOT / "data" / f"{APP_ID}.desktop").read_text(encoding="utf-8")
+        self.assertIn("Exec=shanling-control\n", text)
+        self.assertIn(f"Icon={APP_ID}\n", text)
+        self.assertIn(f"Name={APP_NAME}\n", text)
+
+    def test_metainfo_declares_the_application_id_and_launchable(self) -> None:
+        from shanling_control import APP_ID, APP_VERSION
+
+        text = (ROOT / "data" / f"{APP_ID}.metainfo.xml").read_text(encoding="utf-8")
+        self.assertIn(f"<id>{APP_ID}</id>", text)
+        self.assertIn(f"{APP_ID}.desktop", text)
+        self.assertIn(f'version="{APP_VERSION}"', text)
+
+    def test_icon_is_well_formed_scalable_svg(self) -> None:
+        import xml.dom.minidom
+
+        from shanling_control import APP_ID
+
+        path = ROOT / "data" / f"{APP_ID}.svg"
+        document = xml.dom.minidom.parse(str(path))
+        self.assertEqual(document.documentElement.tagName, "svg")
+        self.assertTrue(document.documentElement.getAttribute("viewBox"))

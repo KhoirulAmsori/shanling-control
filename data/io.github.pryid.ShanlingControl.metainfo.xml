@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.pryid.ShanlingControl</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>0BSD</project_license>
+
+  <name>Shanling Control</name>
+  <summary>Control supported Shanling USB DACs and headphone amplifiers</summary>
+
+  <description>
+    <p>
+      Shanling Control talks directly to supported Shanling USB DACs and
+      headphone amplifiers. It detects attached devices through sysfs without
+      needing elevated permissions, allows switching between several connected
+      devices, and builds its controls from each model's capabilities.
+    </p>
+    <p>
+      Volume is applied in hardware. The application does not attenuate PCM
+      samples and does not resample.
+    </p>
+    <p>
+      This is an independent, unofficial project. Every protocol except the UA4
+      one was recovered by inspecting Eddict Player and is marked experimental
+      until verified on physical hardware.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.pryid.ShanlingControl.desktop</launchable>
+
+  <url type="homepage">https://github.com/pryid/shanling-control</url>
+  <url type="bugtracker">https://github.com/pryid/shanling-control/issues</url>
+
+  <developer id="io.github.pryid">
+    <name>Shanling Control contributors</name>
+  </developer>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-07-26"/>
+  </releases>
+</component>
