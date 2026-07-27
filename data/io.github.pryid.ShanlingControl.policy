@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Shanling Control</vendor>
+  <vendor_url>https://github.com/pryid/shanling-control</vendor_url>
+
+  <action id="io.github.pryid.ShanlingControl.authorize">
+    <description>Grant access to a connected Shanling USB audio device</description>
+    <description xml:lang="ru">Предоставить доступ к подключённому USB-устройству Shanling</description>
+    <message>Authentication is required to use the connected Shanling USB audio device</message>
+    <message xml:lang="ru">Для использования подключённого USB-устройства Shanling требуется аутентификация</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/shanling-control-authorize</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>

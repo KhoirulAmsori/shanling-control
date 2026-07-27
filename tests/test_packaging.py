@@ -41,3 +41,41 @@ class UdevRuleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrivilegedHelperTests(unittest.TestCase):
+    def test_helper_is_executable(self) -> None:
+        helper = ROOT / "data" / "shanling-control-authorize"
+        self.assertTrue(helper.is_file(), "the privileged helper is missing")
+        self.assertTrue(helper.stat().st_mode & 0o111, "the helper is not executable")
+
+    def test_helper_compiles(self) -> None:
+        helper = ROOT / "data" / "shanling-control-authorize"
+        compile(helper.read_text(encoding="utf-8"), str(helper), "exec")
+
+    def test_helper_keeps_its_validation_checks(self) -> None:
+        source = (ROOT / "data" / "shanling-control-authorize").read_text(encoding="utf-8")
+        for probe in (
+            "PKEXEC_UID",
+            "not the expected USB character device",
+            "USB address belongs to a different device",
+            "USB node changed during authorization",
+            "trusted setfacl executable not found",
+        ):
+            self.assertIn(probe, source, f"the helper lost the {probe!r} check")
+
+    def test_policy_points_at_the_installed_helper(self) -> None:
+        policy = (ROOT / "data" / "io.github.pryid.ShanlingControl.policy").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("/usr/libexec/shanling-control-authorize", policy)
+        self.assertIn("auth_admin_keep", policy)
+        self.assertIn("<allow_any>no</allow_any>", policy)
+        self.assertIn("<allow_inactive>no</allow_inactive>", policy)
+
+    def test_policy_is_well_formed_xml(self) -> None:
+        import xml.dom.minidom
+
+        xml.dom.minidom.parse(
+            str(ROOT / "data" / "io.github.pryid.ShanlingControl.policy")
+        )

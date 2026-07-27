@@ -35,10 +35,13 @@ AUTH_TIMEOUT: Final[int] = 180
 
 _TRUSTED: Final[dict[str, tuple[str, ...]]] = {
     "pkexec": ("/usr/bin/pkexec", "/bin/pkexec"),
-    "python3": ("/usr/bin/python3", "/bin/python3"),
     "setfacl": ("/usr/bin/setfacl", "/bin/setfacl"),
     "getfacl": ("/usr/bin/getfacl", "/bin/getfacl"),
 }
+
+_HELPER_NAME: Final[str] = "shanling-control-authorize"
+_INSTALLED_HELPER: Final[Path] = Path("/usr/libexec") / _HELPER_NAME
+_SOURCE_HELPER: Final[Path] = Path(__file__).resolve().parent.parent / "data" / _HELPER_NAME
 
 
 class USBAccessError(RuntimeError):
@@ -190,78 +193,41 @@ def _acl_snapshot(path: Path) -> str:
     return result.stdout.strip()
 
 
-_ROOT_HELPER: Final[str] = r'''
-import os, pathlib, pwd, re, stat, subprocess, sys
-node, vid, pid = sys.argv[1:4]
-try:
-    uid = int(os.environ["PKEXEC_UID"])
-except (KeyError, ValueError):
-    raise SystemExit("missing or invalid PKEXEC_UID")
-if uid < 0:
-    raise SystemExit("invalid caller UID")
-m = re.fullmatch(r"/dev/bus/usb/(\d{3})/(\d{3})", node)
-if not m:
-    raise SystemExit("invalid USB path")
-bus, dev = map(int, m.groups())
-if bus < 1 or not 1 <= dev < 128:
-    raise SystemExit("invalid USB address")
-p = pathlib.Path(node)
-st = p.lstat()
-minor = (bus - 1) * 128 + dev - 1
-if not stat.S_ISCHR(st.st_mode) or os.major(st.st_rdev) != 189 or os.minor(st.st_rdev) != minor:
-    raise SystemExit("not the expected USB character device")
-matched = False
-for d in pathlib.Path("/sys/bus/usb/devices").iterdir():
-    try:
-        if int((d / "busnum").read_text().strip()) != bus:
+def _authorization_helper() -> Path:
+    """Locate the privileged helper, preferring the packaged system copy.
+
+    A root-executed program that an unprivileged user can rewrite would be a
+    privilege-escalation hole, so a candidate is rejected unless it is a
+    regular file that is not group- or world-writable. The system copy must
+    additionally be owned by root; the in-tree copy is accepted without that
+    check so the application still works when run from a git checkout.
+    """
+
+    for candidate, require_root in ((_INSTALLED_HELPER, True), (_SOURCE_HELPER, False)):
+        try:
+            path = candidate.resolve(strict=True)
+            metadata = path.stat()
+        except OSError:
             continue
-        if int((d / "devnum").read_text().strip()) != dev:
+        if not stat.S_ISREG(metadata.st_mode):
             continue
-        actual_vid = (d / "idVendor").read_text().strip().lower()
-        actual_pid = (d / "idProduct").read_text().strip().lower()
-    except (OSError, ValueError):
-        continue
-    if (actual_vid, actual_pid) != (vid, pid):
-        raise SystemExit("USB address belongs to a different device")
-    matched = True
-    break
-if not matched:
-    raise SystemExit("USB device disappeared")
-pwd.getpwuid(uid)
-setfacl = None
-for candidate in ("/usr/bin/setfacl", "/bin/setfacl"):
-    try:
-        exe = pathlib.Path(candidate).resolve(strict=True)
-        xs = exe.stat()
-    except OSError:
-        continue
-    if (
-        stat.S_ISREG(xs.st_mode)
-        and xs.st_uid == 0
-        and not xs.st_mode & 0o022
-        and os.access(exe, os.X_OK)
-    ):
-        setfacl = exe
-        break
-if setfacl is None:
-    raise SystemExit("trusted setfacl executable not found")
-final = p.lstat()
-if (final.st_dev, final.st_ino, final.st_rdev) != (st.st_dev, st.st_ino, st.st_rdev):
-    raise SystemExit("USB node changed during authorization")
-subprocess.run([str(setfacl), "-m", f"u:{uid}:rw", node], check=True)
-'''.strip()
+        if metadata.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+            continue
+        if require_root and metadata.st_uid != 0:
+            continue
+        if os.access(path, os.X_OK):
+            return path
+    raise USBAccessUnavailableError(
+        _("The privileged authorization helper was not found")
+    )
 
 
 def _authorization_command(detected: DetectedDevice) -> list[str]:
     pkexec = _trusted_executable("pkexec")
-    python3 = _trusted_executable("python3")
     _trusted_executable("setfacl")
     return [
         str(pkexec),
-        str(python3),
-        "-I",
-        "-c",
-        _ROOT_HELPER,
+        str(_authorization_helper()),
         detected.node,
         f"{detected.vendor_id:04x}",
         f"{detected.product_id:04x}",

@@ -1,0 +1,66 @@
+#!/usr/bin/python3
+"""Privileged half of the Shanling Control USB authorization.
+
+Started through pkexec. Validates the exact USB character node, re-checks its
+vendor and product id after authentication, confirms the node did not change
+during authorization, and then grants only the calling user read/write access
+to that single device node through a root-owned setfacl.
+"""
+import os, pathlib, pwd, re, stat, subprocess, sys
+node, vid, pid = sys.argv[1:4]
+try:
+    uid = int(os.environ["PKEXEC_UID"])
+except (KeyError, ValueError):
+    raise SystemExit("missing or invalid PKEXEC_UID")
+if uid < 0:
+    raise SystemExit("invalid caller UID")
+m = re.fullmatch(r"/dev/bus/usb/(\d{3})/(\d{3})", node)
+if not m:
+    raise SystemExit("invalid USB path")
+bus, dev = map(int, m.groups())
+if bus < 1 or not 1 <= dev < 128:
+    raise SystemExit("invalid USB address")
+p = pathlib.Path(node)
+st = p.lstat()
+minor = (bus - 1) * 128 + dev - 1
+if not stat.S_ISCHR(st.st_mode) or os.major(st.st_rdev) != 189 or os.minor(st.st_rdev) != minor:
+    raise SystemExit("not the expected USB character device")
+matched = False
+for d in pathlib.Path("/sys/bus/usb/devices").iterdir():
+    try:
+        if int((d / "busnum").read_text().strip()) != bus:
+            continue
+        if int((d / "devnum").read_text().strip()) != dev:
+            continue
+        actual_vid = (d / "idVendor").read_text().strip().lower()
+        actual_pid = (d / "idProduct").read_text().strip().lower()
+    except (OSError, ValueError):
+        continue
+    if (actual_vid, actual_pid) != (vid, pid):
+        raise SystemExit("USB address belongs to a different device")
+    matched = True
+    break
+if not matched:
+    raise SystemExit("USB device disappeared")
+pwd.getpwuid(uid)
+setfacl = None
+for candidate in ("/usr/bin/setfacl", "/bin/setfacl"):
+    try:
+        exe = pathlib.Path(candidate).resolve(strict=True)
+        xs = exe.stat()
+    except OSError:
+        continue
+    if (
+        stat.S_ISREG(xs.st_mode)
+        and xs.st_uid == 0
+        and not xs.st_mode & 0o022
+        and os.access(exe, os.X_OK)
+    ):
+        setfacl = exe
+        break
+if setfacl is None:
+    raise SystemExit("trusted setfacl executable not found")
+final = p.lstat()
+if (final.st_dev, final.st_ino, final.st_rdev) != (st.st_dev, st.st_ino, st.st_rdev):
+    raise SystemExit("USB node changed during authorization")
+subprocess.run([str(setfacl), "-m", f"u:{uid}:rw", node], check=True)
