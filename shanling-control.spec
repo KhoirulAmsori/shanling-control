@@ -85,5 +85,5 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{app_id}.meta
 %{_libexecdir}/%{name}-authorize
 
 %changelog
-* Sun Jul 26 2026 pryid <pryid@users.noreply.github.com> - 1.0.0-1
+* Mon Jul 27 2026 pryid <pryid@users.noreply.github.com> - 1.0.0-1
 - Initial package
