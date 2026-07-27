@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: fedora:43
+    steps:
+      - name: Install dependencies
+        run: >
+          dnf install -y git gettext desktop-file-utils libappstream-glib
+          rpmlint rpm-build ruff python3
+
+      - uses: actions/checkout@v4
+
+      - name: Mark the checkout as a safe git directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Run the test suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Compile translation catalogs
+        run: ./scripts/compile-translations.sh
+
+      - name: Validate the desktop entry
+        run: desktop-file-validate data/io.github.pryid.ShanlingControl.desktop
+
+      - name: Validate the AppStream metadata
+        run: appstream-util validate-relax --nonet data/io.github.pryid.ShanlingControl.metainfo.xml
+
+      - name: Confirm the udev rule is current
+        run: |
+          ./scripts/generate-udev-rules.py
+          git diff --exit-code data/70-shanling-control.rules
+
+      - name: Lint the spec
+        run: rpmlint shanling-control.spec
