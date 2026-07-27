@@ -1,5 +1,8 @@
 [build-system]
-requires = ["setuptools>=64"]
+# 77 is the floor for PEP 639: the SPDX "license" expression and
+# "license-files" below are interpreted as free-text metadata by older
+# releases, which silently produces a package with no recorded licence.
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
