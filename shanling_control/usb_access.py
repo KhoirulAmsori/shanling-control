@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PolicyKit-backed temporary ACLs for supported Shanling USB devices.
 
 The graphical process remains unprivileged.  A tiny standard-library-only

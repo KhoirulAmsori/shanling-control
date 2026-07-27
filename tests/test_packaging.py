@@ -231,10 +231,41 @@ class SpecFileTests(unittest.TestCase):
         ):
             self.assertIn(fragment, spec, f"the spec never installs {fragment}")
 
-    def test_spec_requires_the_runtime_dependencies(self) -> None:
+    def test_spec_requires_what_the_generator_cannot_derive(self) -> None:
+        """Only non-Python deps belong here.
+
+        pyusb is declared in pyproject.toml, so %pyproject_buildrequires emits
+        it automatically as python3.Xdist(pyusb); repeating it in the spec is
+        the duplication rpmlint reports as python-leftover-require. PyGObject
+        binds to the host GTK and is deliberately absent from pyproject, so it
+        can only come from here.
+        """
+
         spec = self._spec()
-        for package in ("python3-pyusb", "python3-gobject", "gtk4", "libadwaita", "acl", "polkit"):
+        for package in ("python3-gobject", "gtk4", "libadwaita", "acl", "polkit"):
             self.assertIn(f"Requires:       {package}", spec)
+        self.assertNotIn("Requires:       python3-pyusb", spec)
+
+    def test_pyusb_is_declared_where_the_generator_reads_it(self) -> None:
+        import tomllib
+
+        data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertTrue(
+            any(d.startswith("pyusb") for d in data["project"]["dependencies"]),
+            "dropping the spec Requires only works while pyproject declares pyusb",
+        )
+
+    def test_library_modules_carry_no_shebang(self) -> None:
+        """A shebang on a non-executable module is an rpmlint error.
+
+        These modules were top-level scripts before the package restructure;
+        the interpreter line is a leftover and nothing executes them directly.
+        """
+
+        for module in sorted((ROOT / "shanling_control").rglob("*.py")):
+            first = module.read_text(encoding="utf-8").splitlines()[:1]
+            if first and first[0].startswith("#!"):
+                self.fail(f"{module.relative_to(ROOT)} still carries a shebang")
 
     def test_spec_only_documents_files_that_exist(self) -> None:
         for line in self._spec().splitlines():

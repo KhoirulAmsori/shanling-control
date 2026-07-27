@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """GTK4/libadwaita controller for supported Shanling USB DACs and amplifiers."""
 
 from __future__ import annotations

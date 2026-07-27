@@ -17,7 +17,9 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 BuildRequires:  systemd-rpm-macros
 
-Requires:       python3-pyusb
+# pyusb comes from pyproject.toml via the automatic dependency generator.
+# PyGObject binds to the host GTK and is deliberately not a pip dependency,
+# so it has to be named here.
 Requires:       python3-gobject
 Requires:       gtk4 >= 4.12
 Requires:       libadwaita >= 1.6
