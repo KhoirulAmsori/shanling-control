@@ -1,12 +1,12 @@
-# Russian translations for Shanling USB Control.
+# Russian translations for Shanling Control.
 # Copyright (C) 2026 ORGANIZATION
-# This file is distributed under the same license as the Shanling USB
+# This file is distributed under the same license as the Shanling
 # Control project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Shanling USB Control 1.0.0\n"
+"Project-Id-Version: Shanling Control 1.0.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-07-26 17:00+0000\n"
 "PO-Revision-Date: 2026-07-26 18:00+0000\n"

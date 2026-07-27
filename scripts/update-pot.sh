@@ -13,15 +13,15 @@ if command -v xgettext >/dev/null 2>&1; then
     --language=Python \
     --from-code=UTF-8 \
     --keyword=_ \
-    --package-name='Shanling USB Control' \
+    --package-name='Shanling Control' \
     --package-version="$VERSION" \
-    --output=po/shanling-usb-control.pot \
+    --output=po/shanling-control.pot \
     "${SOURCES[@]}"
 
   if command -v msgmerge >/dev/null 2>&1; then
     for catalog in po/*.po; do
       [[ -e "$catalog" ]] || continue
-      msgmerge --update --backup=none "$catalog" po/shanling-usb-control.pot
+      msgmerge --update --backup=none "$catalog" po/shanling-control.pot
     done
   fi
 elif command -v pybabel >/dev/null 2>&1 || "$PYTHON_BIN" -c 'import babel' >/dev/null 2>&1; then
@@ -33,14 +33,14 @@ elif command -v pybabel >/dev/null 2>&1 || "$PYTHON_BIN" -c 'import babel' >/dev
   "${BABEL[@]}" extract \
     -F babel.cfg \
     -k _ \
-    --project='Shanling USB Control' \
+    --project='Shanling Control' \
     --version="$VERSION" \
-    -o po/shanling-usb-control.pot \
+    -o po/shanling-control.pot \
     "${SOURCES[@]}"
   for catalog in po/*.po; do
     [[ -e "$catalog" ]] || continue
     "${BABEL[@]}" update \
-      -i po/shanling-usb-control.pot \
+      -i po/shanling-control.pot \
       -o "$catalog" \
       -l "$(basename "$catalog" .po)"
   done

@@ -1,4 +1,4 @@
-# Shanling USB Control 1.0.0
+# Shanling Control 1.0.0
 
 A GTK4/libadwaita desktop application for controlling supported Shanling USB
 DACs and headphone amplifiers directly from Linux. It discovers attached
@@ -59,8 +59,8 @@ sudo dnf install -y python3-gobject python3-cairo gtk4 libadwaita acl polkit
 Then unpack the archive and run:
 
 ```bash
-tar -xzf shanling-usb-control-1.0.0.tar.gz
-cd shanling-usb-control-1.0.0
+tar -xzf shanling-control-1.0.0.tar.gz
+cd shanling-control-1.0.0
 ./run.sh
 ```
 
@@ -96,8 +96,8 @@ sudo dnf install -y gettext
 SHANLING_CONTROL_LANGUAGE=de ./run.sh
 ```
 
-`po/shanling-usb-control.pot` is the translation template. Compiled catalogs
-are loaded from `locale/<language>/LC_MESSAGES/shanling-usb-control.mo`.
+`po/shanling-control.pot` is the translation template. Compiled catalogs
+are loaded from `locale/<language>/LC_MESSAGES/shanling-control.mo`.
 
 ## Design
 

@@ -11,7 +11,7 @@ for catalog in po/*.po; do
     echo "Skipping unsafe catalog name: $catalog" >&2
     exit 1
   fi
-  output="locale/$language/LC_MESSAGES/shanling-usb-control.mo"
+  output="locale/$language/LC_MESSAGES/shanling-control.mo"
   mkdir -p "$(dirname "$output")"
 
   if command -v msgfmt >/dev/null 2>&1; then

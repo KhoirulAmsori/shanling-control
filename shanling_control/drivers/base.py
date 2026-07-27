@@ -209,7 +209,7 @@ class StateCache:
         config_home = Path(
             os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")
         )
-        self.path = config_home / "shanling-usb-control" / "state.json"
+        self.path = config_home / "shanling-control" / "state.json"
         self._lock = RLock()
 
     def _load(self) -> dict[str, dict[str, int | str]]:

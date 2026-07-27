@@ -20,8 +20,8 @@ if [[ -e "$catalog" ]]; then
   echo "$catalog already exists" >&2
   exit 1
 fi
-[[ -f po/shanling-usb-control.pot ]] || {
-  echo 'po/shanling-usb-control.pot is missing; run scripts/update-pot.sh first.' >&2
+[[ -f po/shanling-control.pot ]] || {
+  echo 'po/shanling-control.pot is missing; run scripts/update-pot.sh first.' >&2
   exit 1
 }
 
@@ -29,13 +29,13 @@ if command -v msginit >/dev/null 2>&1; then
   msginit \
     --no-translator \
     --locale="$language" \
-    --input=po/shanling-usb-control.pot \
+    --input=po/shanling-control.pot \
     --output-file="$catalog"
 elif command -v pybabel >/dev/null 2>&1; then
-  pybabel init -i po/shanling-usb-control.pot -o "$catalog" -l "$language"
+  pybabel init -i po/shanling-control.pot -o "$catalog" -l "$language"
 elif "$PYTHON_BIN" -c 'import babel' >/dev/null 2>&1; then
   "$PYTHON_BIN" -m babel.messages.frontend init \
-    -i po/shanling-usb-control.pot \
+    -i po/shanling-control.pot \
     -o "$catalog" \
     -l "$language"
 else
