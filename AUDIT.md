@@ -11,8 +11,9 @@ routes them through the same recovered UA3-new manager.
 
 - Discovery is read-only and uses sysfs.
 - The GUI is never run as root.
-- PolicyKit launches a standard-library-only helper with a trusted absolute
-  system Python path.
+- PolicyKit launches a standard-library-only helper installed at
+  `/usr/libexec/shanling-control-authorize`, run through its own PolicyKit
+  action and a `#!/usr/bin/python3 -I` shebang so it starts in isolated mode.
 - The helper validates character-device major/minor, bus/address and VID/PID
   before and after authentication, then runs a root-owned `setfacl` binary.
 - All writable setting values are checked against per-model ranges before USB.

@@ -233,3 +233,13 @@ class SpecFileTests(unittest.TestCase):
         spec = self._spec()
         for package in ("python3-pyusb", "python3-gobject", "gtk4", "libadwaita", "acl", "polkit"):
             self.assertIn(f"Requires:       {package}", spec)
+
+    def test_spec_only_documents_files_that_exist(self) -> None:
+        for line in self._spec().splitlines():
+            if not line.startswith(("%doc ", "%license ")):
+                continue
+            for name in line.split()[1:]:
+                self.assertTrue(
+                    (ROOT / name).is_file(),
+                    f"the spec ships {name}, which is not in the tree",
+                )

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- Renamed the project to Shanling Control; the gettext domain, binary and RPM
+  are all `shanling-control`.
+- Packaged for Fedora COPR: the application installs to the system, replacing
+  the portable tarball and its local virtual environment.
+- Added a udev `uaccess` rule so a supported device is accessible without any
+  authorization dialog on a normal desktop session.
+- Moved the PolicyKit helper into `/usr/libexec` with a dedicated action, so the
+  password is no longer requested after every reconnect.
+- Restructured the sources into the `shanling_control` package and split the
+  drivers into one module per protocol family.
+- The interface now follows the system locale by default.
+- Removed `run.sh` and `requirements.txt`.
+
 ## 1.0.0
 
 - Replaced the UA4-only application with a capability-driven multi-device UI.

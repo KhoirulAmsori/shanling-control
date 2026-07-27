@@ -1,4 +1,4 @@
-# Shanling Control 1.0.0
+# Shanling Control
 
 A GTK4/libadwaita desktop application for controlling supported Shanling USB
 DACs and headphone amplifiers directly from Linux. It discovers attached
@@ -43,45 +43,37 @@ outside the ranges used by Eddict Player.
 - hardware volume, gain, digital filters and balance;
 - display, output, charging, SyncLink and playback settings where supported;
 - UA5 firmware-revision auto-detection;
-- PolicyKit button for temporary access to the exact USB node;
-- local `.venv` containing PyUSB; no system-wide Python packages;
+- automatic device access through a udev rule, with a PolicyKit fallback for
+  sessions without logind;
 - follows the system locale (falling back to English when no catalog
   matches), a complete Russian catalog, and gettext-ready localization for
   both static and model-specific controls.
 
-## Run on Fedora
-
-GTK/libadwaita are native libraries and must exist on the host once:
+## Install on Fedora
 
 ```bash
-sudo dnf install -y python3-gobject python3-cairo gtk4 libadwaita acl polkit
+sudo dnf copr enable pryid/shanling-control
+sudo dnf install shanling-control
 ```
 
-Then unpack the archive and run:
+Launch **Shanling Control** from the applications menu, or run
+`shanling-control` in a terminal.
+
+Access to the device is granted automatically: the package installs a udev rule
+that gives the active local user read/write access to a supported device as soon
+as it is plugged in. A device that was already connected when the package was
+installed needs to be replugged once.
+
+If a device is still not accessible — over SSH, or on a system without logind —
+click **Grant access** and approve the PolicyKit dialog.
+
+## Options
 
 ```bash
-tar -xzf shanling-control-1.0.0.tar.gz
-cd shanling-control-1.0.0
-./run.sh
-```
-
-On the first launch, `run.sh` creates `.venv` beside the sources and installs
-the pinned PyUSB wheel there. No Python package is installed globally.
-
-If a device is visible but cannot be opened, click **Grant access** and approve
-the PolicyKit dialog. The ACL is temporary and applies only to the currently
-connected `/dev/bus/usb/BBB/DDD` node. After reconnecting a device, the button
-may be needed again.
-
-## Useful launcher options
-
-```bash
-./run.sh --self-test       # protocol, registry and packaging tests
-./run.sh --check           # syntax checks plus self-tests
-./run.sh --reset-venv      # recreate the local environment
-./run.sh --language system # follow the system locale
-SHANLING_CONTROL_LANGUAGE=ru ./run.sh
-SHANLING_CONTROL_DEBUG=1 ./run.sh
+shanling-control --language ru        # force a language
+shanling-control --language system    # follow the system locale (default)
+SHANLING_CONTROL_LANGUAGE=ru shanling-control
+SHANLING_CONTROL_DEBUG=1 shanling-control
 ```
 
 ## Localization
@@ -94,7 +86,7 @@ sudo dnf install -y gettext
 ./scripts/new-language.sh de
 # edit po/de.po
 ./scripts/compile-translations.sh
-SHANLING_CONTROL_LANGUAGE=de ./run.sh
+SHANLING_CONTROL_LANGUAGE=de shanling-control
 ```
 
 `po/shanling-control.pot` is the translation template. Compiled catalogs
@@ -102,12 +94,12 @@ are loaded from `locale/<language>/LC_MESSAGES/shanling-control.mo`.
 
 ## Design
 
-- `device_registry.py` — supported USB identities and sysfs discovery;
-- `drivers.py` — one capability-based driver per protocol family;
-- `translation_catalog.py` — generated gettext markers for data-driven labels;
-- `usb_transport.py` — endpoint-zero, bulk and HID transports;
-- `usb_access.py` — narrowly scoped PolicyKit/ACL helper;
-- `shanling_control.py` — generic GTK4/libadwaita UI;
+- `shanling_control/device_registry.py` — supported USB identities and sysfs discovery;
+- `shanling_control/drivers/` — one module per protocol family;
+- `shanling_control/translation_catalog.py` — generated gettext markers for data-driven labels;
+- `shanling_control/usb_transport.py` — endpoint-zero, bulk and HID transports;
+- `shanling_control/usb_access.py` — narrowly scoped PolicyKit/ACL helper;
+- `shanling_control/app.py` — generic GTK4/libadwaita UI;
 - `PROTOCOL.md` — protocol and coverage notes.
 
 ## Safety and limitations

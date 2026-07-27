@@ -1,7 +1,7 @@
 # Recovered Shanling USB-control protocols
 
-This document summarizes the protocol families implemented by Shanling USB
-Control 1.0.0. The information is unofficial and was recovered from Eddict
+This document summarizes the protocol families implemented by Shanling
+Control. The information is unofficial and was recovered from Eddict
 Player, then cross-checked against the real UA4 exchange.
 
 All listed Shanling devices use USB vendor ID `20b1`.
