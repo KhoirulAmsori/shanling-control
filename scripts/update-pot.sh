@@ -15,8 +15,17 @@ if command -v xgettext >/dev/null 2>&1; then
     --keyword=_ \
     --package-name='Shanling Control' \
     --package-version="$VERSION" \
+    --copyright-holder='Shanling Control contributors' \
+    --msgid-bugs-address='https://github.com/pryid/shanling-control/issues' \
     --output=po/shanling-control.pot \
     "${SOURCES[@]}"
+
+  # xgettext writes its own boilerplate title and a translator placeholder;
+  # replace them so the committed template reads as this project's file.
+  sed -i \
+    -e '1s|.*|# Translation template for Shanling Control.|' \
+    -e '/^# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR\.$/d' \
+    po/shanling-control.pot
 
   if command -v msgmerge >/dev/null 2>&1; then
     for catalog in po/*.po; do
@@ -35,6 +44,8 @@ elif command -v pybabel >/dev/null 2>&1 || "$PYTHON_BIN" -c 'import babel' >/dev
     -k _ \
     --project='Shanling Control' \
     --version="$VERSION" \
+    --copyright-holder='Shanling Control contributors' \
+    --msgid-bugs-address='https://github.com/pryid/shanling-control/issues' \
     -o po/shanling-control.pot \
     "${SOURCES[@]}"
   for catalog in po/*.po; do

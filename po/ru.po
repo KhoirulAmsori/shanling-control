@@ -1,566 +1,566 @@
 # Russian translations for Shanling Control.
-# Copyright (C) 2026 ORGANIZATION
+# Copyright (C) 2026 Shanling Control contributors
 # This file is distributed under the same license as the Shanling
 # Control project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Shanling Control 1.0.0\n"
-"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-26 17:00+0000\n"
-"PO-Revision-Date: 2026-07-26 18:00+0000\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Report-Msgid-Bugs-To: https://github.com/pryid/shanling-control/issues\n"
+"POT-Creation-Date: 2026-07-27 13:45+0500\n"
+"PO-Revision-Date: 2026-07-27 13:45+0500\n"
+"Last-Translator: pryid <pryid@users.noreply.github.com>\n"
+"Language-Team: Russian <https://github.com/pryid/shanling-control/issues>\n"
 "Language: ru\n"
-"Language-Team: ru <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: shanling_control.py:212
+#: shanling_control/app.py:211
 msgid "Hardware control for Shanling USB audio devices"
 msgstr "Аппаратное управление USB-аудиоустройствами Shanling"
 
-#: shanling_control.py:219
+#: shanling_control/app.py:218
 msgid "Scanning"
 msgstr "Поиск"
 
-#: shanling_control.py:225
+#: shanling_control/app.py:224
 msgid "Refresh devices"
 msgstr "Обновить список устройств"
 
-#: shanling_control.py:226
+#: shanling_control/app.py:225
 msgid "About"
 msgstr "О программе"
 
-#: shanling_control.py:227
+#: shanling_control/app.py:226
 msgid "Quit"
 msgstr "Выход"
 
-#: shanling_control.py:251
+#: shanling_control/app.py:250
 msgid "USB access is required to control this device"
 msgstr "Для управления устройством необходим доступ к USB"
 
-#: shanling_control.py:252
+#: shanling_control/app.py:251
 msgid "Grant access"
 msgstr "Предоставить доступ"
 
-#: shanling_control.py:261
+#: shanling_control/app.py:260
 msgid "Connected device"
 msgstr "Подключённое устройство"
 
-#: shanling_control.py:262 translation_catalog.py:53
+#: shanling_control/app.py:261 shanling_control/translation_catalog.py:53
 msgid "Device"
 msgstr "Устройство"
 
-#: shanling_control.py:263
+#: shanling_control/app.py:262
 msgid "Supported devices are detected automatically"
 msgstr "Поддерживаемые устройства определяются автоматически"
 
-#: shanling_control.py:270
+#: shanling_control/app.py:269
 msgid "No supported Shanling device found"
 msgstr "Поддерживаемое устройство Shanling не найдено"
 
-#: shanling_control.py:272
+#: shanling_control/app.py:271
 msgid ""
-"Connect a supported USB DAC or amplifier. The list refreshes "
-"automatically."
+"Connect a supported USB DAC or amplifier. The list refreshes automatically."
 msgstr ""
 "Подключите поддерживаемый USB-ЦАП или усилитель. Список обновляется "
 "автоматически."
 
-#: shanling_control.py:302
+#: shanling_control/app.py:301
 msgid "Device information"
 msgstr "Информация об устройстве"
 
-#: shanling_control.py:303
+#: shanling_control/app.py:302
 msgid "USB identifier"
 msgstr "Идентификатор USB"
 
-#: shanling_control.py:308
+#: shanling_control/app.py:307
 msgid "Firmware / protocol version"
 msgstr "Версия прошивки / протокола"
 
-#: shanling_control.py:312
+#: shanling_control/app.py:311
 msgid "USB device node"
 msgstr "Узел USB-устройства"
 
-#: shanling_control.py:377
+#: shanling_control/app.py:376
 msgid "No device"
 msgstr "Нет устройства"
 
-#: shanling_control.py:433 shanling_control.py:669
+#: shanling_control/app.py:432 shanling_control/app.py:668
 msgid "Connecting"
 msgstr "Подключение"
 
-#: shanling_control.py:444
+#: shanling_control/app.py:443
 msgid "This device driver is experimental and was recovered from Eddict Player"
-msgstr "Драйвер этого устройства экспериментальный и восстановлен из Eddict Player"
+msgstr ""
+"Драйвер этого устройства экспериментальный и восстановлен из Eddict Player"
 
-#: shanling_control.py:448
+#: shanling_control/app.py:447
 msgid "This firmware is write-only; displayed values are cached locally"
 msgstr ""
 "Эта прошивка поддерживает только запись; показанные значения сохранены "
 "локально"
 
-#: shanling_control.py:617
+#: shanling_control/app.py:616
 msgid "Connected"
 msgstr "Подключено"
 
-#: shanling_control.py:766
+#: shanling_control/app.py:765
 msgid "Authorizing"
 msgstr "Авторизация"
 
-#: shanling_control.py:779 shanling_control.py:785 shanling_control.py:798
+#: shanling_control/app.py:778 shanling_control/app.py:784
+#: shanling_control/app.py:797
 msgid "No access"
 msgstr "Нет доступа"
 
-#: shanling_control.py:790
+#: shanling_control/app.py:789
 msgid "Disconnected"
 msgstr "Отключено"
 
-#: shanling_control.py:794
+#: shanling_control/app.py:793
 msgid "USB busy"
 msgstr "USB занят"
 
-#: shanling_control.py:804
+#: shanling_control/app.py:803
 msgid "Error"
 msgstr "Ошибка"
 
-#: shanling_control.py:864
+#: shanling_control/app.py:863
 msgid ""
-"Controls supported Shanling USB DACs using protocols recovered from "
-"Eddict Player. Non-UA4 drivers should be treated as experimental until "
-"verified on each hardware revision."
+"Controls supported Shanling USB DACs using protocols recovered from Eddict "
+"Player. Non-UA4 drivers should be treated as experimental until verified on "
+"each hardware revision."
 msgstr ""
 "Управляет поддерживаемыми USB-ЦАПами Shanling с помощью протоколов, "
 "восстановленных из Eddict Player. Драйверы, кроме UA4, следует считать "
 "экспериментальными до проверки на каждой аппаратной ревизии."
 
-#: translation_catalog.py:6
+#: shanling_control/translation_catalog.py:6
 msgid "0°"
 msgstr "0°"
 
-#: translation_catalog.py:7
+#: shanling_control/translation_catalog.py:7
 msgid "1 hour"
 msgstr "1 час"
 
-#: translation_catalog.py:8
+#: shanling_control/translation_catalog.py:8
 msgid "1 minute"
 msgstr "1 минута"
 
-#: translation_catalog.py:9
+#: shanling_control/translation_catalog.py:9
 msgid "10 seconds"
 msgstr "10 секунд"
 
-#: translation_catalog.py:10
+#: shanling_control/translation_catalog.py:10
 msgid "15 minutes"
 msgstr "15 минут"
 
-#: translation_catalog.py:11
+#: shanling_control/translation_catalog.py:11
 msgid "15 seconds"
 msgstr "15 секунд"
 
-#: translation_catalog.py:12
+#: shanling_control/translation_catalog.py:12
 msgid "180°"
 msgstr "180°"
 
-#: translation_catalog.py:13
+#: shanling_control/translation_catalog.py:13
 msgid "192 kHz"
 msgstr "192 кГц"
 
-#: translation_catalog.py:14
+#: shanling_control/translation_catalog.py:14
 msgid "2 hours"
 msgstr "2 часа"
 
-#: translation_catalog.py:15
+#: shanling_control/translation_catalog.py:15
 msgid "20 seconds"
 msgstr "20 секунд"
 
-#: translation_catalog.py:16
+#: shanling_control/translation_catalog.py:16
 msgid "270°"
 msgstr "270°"
 
-#: translation_catalog.py:17
+#: shanling_control/translation_catalog.py:17
 msgid "30 minutes"
 msgstr "30 минут"
 
-#: translation_catalog.py:18
+#: shanling_control/translation_catalog.py:18
 msgid "30 seconds"
 msgstr "30 секунд"
 
-#: translation_catalog.py:19
+#: shanling_control/translation_catalog.py:19
 msgid "384 kHz"
 msgstr "384 кГц"
 
-#: translation_catalog.py:20
+#: shanling_control/translation_catalog.py:20
 msgid "40 seconds"
 msgstr "40 секунд"
 
-#: translation_catalog.py:21
+#: shanling_control/translation_catalog.py:21
 msgid "45 seconds"
 msgstr "45 секунд"
 
-#: translation_catalog.py:22
+#: shanling_control/translation_catalog.py:22
 msgid "5 minutes"
 msgstr "5 минут"
 
-#: translation_catalog.py:23
+#: shanling_control/translation_catalog.py:23
 msgid "50 seconds"
 msgstr "50 секунд"
 
-#: translation_catalog.py:24
+#: shanling_control/translation_catalog.py:24
 msgid "60 seconds"
 msgstr "60 секунд"
 
-#: translation_catalog.py:25
+#: shanling_control/translation_catalog.py:25
 msgid "768 kHz"
 msgstr "768 кГц"
 
-#: translation_catalog.py:26
+#: shanling_control/translation_catalog.py:26
 msgid "90°"
 msgstr "90°"
 
-#: translation_catalog.py:27
+#: shanling_control/translation_catalog.py:27
 msgid "Always on"
 msgstr "Всегда включён"
 
-#: translation_catalog.py:28
+#: shanling_control/translation_catalog.py:28
 msgid "Apodizing fast roll-off"
 msgstr "Аподаизирующий фильтр с быстрым спадом"
 
-#: translation_catalog.py:29
+#: shanling_control/translation_catalog.py:29
 msgid "Apodizing fast roll-off type 1"
 msgstr "Аподаизирующий фильтр с быстрым спадом, тип 1"
 
-#: translation_catalog.py:30
+#: shanling_control/translation_catalog.py:30
 msgid "Apodizing fast roll-off type 2"
 msgstr "Аподаизирующий фильтр с быстрым спадом, тип 2"
 
-#: translation_catalog.py:31
+#: shanling_control/translation_catalog.py:31
 msgid "Audio"
 msgstr "Аудио"
 
-#: translation_catalog.py:32
+#: shanling_control/translation_catalog.py:32
 msgid "Automatic power off"
 msgstr "Автоматическое выключение"
 
-#: translation_catalog.py:33
+#: shanling_control/translation_catalog.py:33
 msgid "Automatic sleep"
 msgstr "Автоматический сон"
 
-#: translation_catalog.py:34
+#: shanling_control/translation_catalog.py:34
 msgid "Battery level"
 msgstr "Уровень заряда"
 
-#: translation_catalog.py:35
+#: shanling_control/translation_catalog.py:35
 msgid "Behavior"
 msgstr "Поведение"
 
-#: translation_catalog.py:36
+#: shanling_control/translation_catalog.py:36
 msgid "Brick-wall filter"
 msgstr "Фильтр с предельно крутым спадом"
 
-#: translation_catalog.py:37
+#: shanling_control/translation_catalog.py:37
 msgid "Brightness"
 msgstr "Яркость"
 
-#: translation_catalog.py:38
+#: shanling_control/translation_catalog.py:38
 msgid "Bulk control (41-byte protocol)"
 msgstr "Bulk-управление (41-байтовый протокол)"
 
-#: translation_catalog.py:39
+#: shanling_control/translation_catalog.py:39
 msgid "Bulk control (8-byte protocol)"
 msgstr "Bulk-управление (8-байтовый протокол)"
 
-#: translation_catalog.py:40
+#: shanling_control/translation_catalog.py:40
 msgid "Button configuration"
 msgstr "Настройка кнопок"
 
-#: translation_catalog.py:41
+#: shanling_control/translation_catalog.py:41
 msgid "Bypass"
 msgstr "Обход обработки"
 
-#: translation_catalog.py:42
+#: shanling_control/translation_catalog.py:42
 msgid "Channel balance"
 msgstr "Баланс каналов"
 
-#: translation_catalog.py:43
+#: shanling_control/translation_catalog.py:43
 msgid "Configuration 0"
 msgstr "Конфигурация 0"
 
-#: translation_catalog.py:44
+#: shanling_control/translation_catalog.py:44
 msgid "Configuration 1"
 msgstr "Конфигурация 1"
 
-#: translation_catalog.py:45
+#: shanling_control/translation_catalog.py:45
 msgid "Configuration 2"
 msgstr "Конфигурация 2"
 
-#: translation_catalog.py:46
+#: shanling_control/translation_catalog.py:46
 msgid "Configuration 3"
 msgstr "Конфигурация 3"
 
-#: translation_catalog.py:47
+#: shanling_control/translation_catalog.py:47
 msgid "Configuration 4"
 msgstr "Конфигурация 4"
 
-#: translation_catalog.py:48
+#: shanling_control/translation_catalog.py:48
 msgid "Configuration 5"
 msgstr "Конфигурация 5"
 
-#: translation_catalog.py:49
+#: shanling_control/translation_catalog.py:49
 msgid "Configuration 6"
 msgstr "Конфигурация 6"
 
-#: translation_catalog.py:50
+#: shanling_control/translation_catalog.py:50
 msgid "Configuration 7"
 msgstr "Конфигурация 7"
 
-#: translation_catalog.py:51
+#: shanling_control/translation_catalog.py:51
 msgid "DAC mode"
 msgstr "Режим ЦАП"
 
-#: translation_catalog.py:52
+#: shanling_control/translation_catalog.py:52
 msgid "DAC volume"
 msgstr "Громкость ЦАП"
 
-#: translation_catalog.py:54
+#: shanling_control/translation_catalog.py:54
 msgid "Digital filter"
 msgstr "Цифровой фильтр"
 
-#: translation_catalog.py:55
+#: shanling_control/translation_catalog.py:55
 msgid "Disabled"
 msgstr "Отключено"
 
-#: translation_catalog.py:56
+#: shanling_control/translation_catalog.py:56
 msgid "Display"
 msgstr "Экран"
 
-#: translation_catalog.py:57
+#: shanling_control/translation_catalog.py:57
 msgid "Display font"
 msgstr "Шрифт экрана"
 
-#: translation_catalog.py:58
+#: shanling_control/translation_catalog.py:58
 msgid "Display theme"
 msgstr "Тема экрана"
 
-#: translation_catalog.py:59
+#: shanling_control/translation_catalog.py:59
 msgid "DSD128"
 msgstr "DSD128"
 
-#: translation_catalog.py:60
+#: shanling_control/translation_catalog.py:60
 msgid "DSD256"
 msgstr "DSD256"
 
-#: translation_catalog.py:61
+#: shanling_control/translation_catalog.py:61
 msgid "DSD512"
 msgstr "DSD512"
 
-#: translation_catalog.py:62
+#: shanling_control/translation_catalog.py:62
 msgid "DSD64"
 msgstr "DSD64"
 
-#: translation_catalog.py:63
+#: shanling_control/translation_catalog.py:63
 msgid "ET3 mode"
 msgstr "Режим ET3"
 
-#: translation_catalog.py:64
+#: shanling_control/translation_catalog.py:64
 msgid "Fast roll-off"
 msgstr "Быстрый спад"
 
-#: translation_catalog.py:65
+#: shanling_control/translation_catalog.py:65
 msgid "Firmware battery-level code reported by the H7."
 msgstr "Код уровня заряда, сообщаемый прошивкой H7."
 
-#: translation_catalog.py:66
+#: shanling_control/translation_catalog.py:66
 msgid "Font 1"
 msgstr "Шрифт 1"
 
-#: translation_catalog.py:67
+#: shanling_control/translation_catalog.py:67
 msgid "Font 2"
 msgstr "Шрифт 2"
 
-#: translation_catalog.py:68
+#: shanling_control/translation_catalog.py:68
 msgid "Font 3"
 msgstr "Шрифт 3"
 
-#: translation_catalog.py:69
+#: shanling_control/translation_catalog.py:69
 msgid "Font 4"
 msgstr "Шрифт 4"
 
-#: translation_catalog.py:70
+#: shanling_control/translation_catalog.py:70
 msgid "Font 5"
 msgstr "Шрифт 5"
 
-#: translation_catalog.py:71
+#: shanling_control/translation_catalog.py:71
 msgid "Font 6"
 msgstr "Шрифт 6"
 
-#: translation_catalog.py:72
+#: shanling_control/translation_catalog.py:72
 msgid "Font 7"
 msgstr "Шрифт 7"
 
-#: translation_catalog.py:73
+#: shanling_control/translation_catalog.py:73
 msgid "Font 8"
 msgstr "Шрифт 8"
 
-#: translation_catalog.py:74
+#: shanling_control/translation_catalog.py:74
 msgid "Gain"
 msgstr "Усиление"
 
-#: translation_catalog.py:75
+#: shanling_control/translation_catalog.py:75
 msgid "Hardware buttons"
 msgstr "Аппаратные кнопки"
 
-#: translation_catalog.py:76
+#: shanling_control/translation_catalog.py:76
 msgid "Hardware volume"
 msgstr "Аппаратная громкость"
 
-#: translation_catalog.py:77
+#: shanling_control/translation_catalog.py:77
 msgid "Headphone output"
 msgstr "Выход на наушники"
 
-#: translation_catalog.py:78
+#: shanling_control/translation_catalog.py:78
 msgid "HID feature/interrupt protocol"
 msgstr "HID-протокол Feature/Interrupt"
 
-#: translation_catalog.py:79
+#: shanling_control/translation_catalog.py:79
 msgid "High"
 msgstr "Высокое"
 
-#: translation_catalog.py:80
+#: shanling_control/translation_catalog.py:80
 msgid "Hybrid fast roll-off"
 msgstr "Гибридный фильтр с быстрым спадом"
 
-#: translation_catalog.py:81
+#: shanling_control/translation_catalog.py:81
 msgid "Input"
 msgstr "Вход"
 
-#: translation_catalog.py:82
+#: shanling_control/translation_catalog.py:82
 msgid "I²S input mode"
 msgstr "Режим входа I²S"
 
-#: translation_catalog.py:83
+#: shanling_control/translation_catalog.py:83
 msgid "Line output"
 msgstr "Линейный выход"
 
-#: translation_catalog.py:84
+#: shanling_control/translation_catalog.py:84
 msgid "Linear phase apodizing"
 msgstr "Линейно-фазовый аподаизирующий"
 
-#: translation_catalog.py:85
+#: shanling_control/translation_catalog.py:85
 msgid "Linear phase fast roll-off"
 msgstr "Линейно-фазовый с быстрым спадом"
 
-#: translation_catalog.py:86
+#: shanling_control/translation_catalog.py:86
 msgid "Linear phase fast roll-off, low ripple"
 msgstr "Линейно-фазовый с быстрым спадом и малыми пульсациями"
 
-#: translation_catalog.py:87
+#: shanling_control/translation_catalog.py:87
 msgid "Linear phase slow roll-off"
 msgstr "Линейно-фазовый с медленным спадом"
 
-#: translation_catalog.py:88
+#: shanling_control/translation_catalog.py:88
 msgid "List loop"
 msgstr "Повтор списка"
 
-#: translation_catalog.py:89
+#: shanling_control/translation_catalog.py:89
 msgid "Low"
 msgstr "Низкое"
 
-#: translation_catalog.py:90
+#: shanling_control/translation_catalog.py:90
 msgid "Low-latency fast roll-off"
 msgstr "С малой задержкой и быстрым спадом"
 
-#: translation_catalog.py:91
+#: shanling_control/translation_catalog.py:91
 msgid "Low-latency slow roll-off"
 msgstr "С малой задержкой и медленным спадом"
 
-#: translation_catalog.py:92
+#: shanling_control/translation_catalog.py:92
 msgid "Maximum / boot volume"
 msgstr "Максимальная / начальная громкость"
 
-#: translation_catalog.py:93
+#: shanling_control/translation_catalog.py:93
 msgid "Medium"
 msgstr "Среднее"
 
-#: translation_catalog.py:94
+#: shanling_control/translation_catalog.py:94
 msgid "Minimum phase"
 msgstr "Минимально-фазовый"
 
-#: translation_catalog.py:95
+#: shanling_control/translation_catalog.py:95
 msgid "Minimum phase dispersion"
 msgstr "Минимально-фазовый дисперсионный"
 
-#: translation_catalog.py:96
+#: shanling_control/translation_catalog.py:96
 msgid "Minimum phase fast roll-off"
 msgstr "Минимально-фазовый с быстрым спадом"
 
-#: translation_catalog.py:97
+#: shanling_control/translation_catalog.py:97
 msgid "Minimum phase slow roll-off"
 msgstr "Минимально-фазовый с медленным спадом"
 
-#: translation_catalog.py:98
+#: shanling_control/translation_catalog.py:98
 msgid "Mode 1"
 msgstr "Режим 1"
 
-#: translation_catalog.py:99
+#: shanling_control/translation_catalog.py:99
 msgid "Mode 2"
 msgstr "Режим 2"
 
-#: translation_catalog.py:100
+#: shanling_control/translation_catalog.py:100
 msgid "Mode 3"
 msgstr "Режим 3"
 
-#: translation_catalog.py:101
+#: shanling_control/translation_catalog.py:101
 msgid "Mode 4"
 msgstr "Режим 4"
 
-#: translation_catalog.py:102
+#: shanling_control/translation_catalog.py:102
 msgid "Never"
 msgstr "Никогда"
 
-#: translation_catalog.py:103
+#: shanling_control/translation_catalog.py:103
 msgid "Non-oversampling / bypass"
 msgstr "Без передискретизации / обход"
 
-#: translation_catalog.py:104
+#: shanling_control/translation_catalog.py:104
 msgid "Normal"
 msgstr "Обычная"
 
-#: translation_catalog.py:105
+#: shanling_control/translation_catalog.py:105
 msgid "Orientation"
 msgstr "Ориентация"
 
-#: translation_catalog.py:106
+#: shanling_control/translation_catalog.py:106
 msgid "Output"
 msgstr "Выход"
 
-#: translation_catalog.py:107
+#: shanling_control/translation_catalog.py:107
 msgid "Output mode"
 msgstr "Режим выхода"
 
-#: translation_catalog.py:108
+#: shanling_control/translation_catalog.py:108
 msgid "Play mode"
 msgstr "Режим воспроизведения"
 
-#: translation_catalog.py:109
+#: shanling_control/translation_catalog.py:109
 msgid "Power mode"
 msgstr "Режим питания"
 
-#: translation_catalog.py:110
+#: shanling_control/translation_catalog.py:110
 msgid "Pre-amplifier output"
 msgstr "Выход предусилителя"
 
-#: translation_catalog.py:111
+#: shanling_control/translation_catalog.py:111
 msgid "Previous / next track"
 msgstr "Предыдущий / следующий трек"
 
-#: translation_catalog.py:113
+#: shanling_control/translation_catalog.py:113
 msgid ""
 "Raw three-bit button configuration used by the firmware. The exact bit "
 "labels vary between revisions."
@@ -568,59 +568,59 @@ msgstr ""
 "Необработанная трёхбитная конфигурация кнопок, используемая прошивкой. "
 "Точные значения битов различаются между ревизиями."
 
-#: translation_catalog.py:116
+#: shanling_control/translation_catalog.py:116
 msgid "Rotated 180°"
 msgstr "Поворот на 180°"
 
-#: translation_catalog.py:117
+#: shanling_control/translation_catalog.py:117
 msgid "S/PDIF output"
 msgstr "Выход S/PDIF"
 
-#: translation_catalog.py:118
+#: shanling_control/translation_catalog.py:118
 msgid "Sample rate"
 msgstr "Частота дискретизации"
 
-#: translation_catalog.py:119
+#: shanling_control/translation_catalog.py:119
 msgid "Sample-rate conversion"
 msgstr "Преобразование частоты дискретизации"
 
-#: translation_catalog.py:120
+#: shanling_control/translation_catalog.py:120
 msgid "Screen offset"
 msgstr "Смещение экрана"
 
-#: translation_catalog.py:121
+#: shanling_control/translation_catalog.py:121
 msgid "Screen timeout"
 msgstr "Таймер экрана"
 
-#: translation_catalog.py:122
+#: shanling_control/translation_catalog.py:122
 msgid "Sequential"
 msgstr "По порядку"
 
-#: translation_catalog.py:123
+#: shanling_control/translation_catalog.py:123
 msgid "Shuffle"
 msgstr "Случайный порядок"
 
-#: translation_catalog.py:124
+#: shanling_control/translation_catalog.py:124
 msgid "Single track"
 msgstr "Один трек"
 
-#: translation_catalog.py:125
+#: shanling_control/translation_catalog.py:125
 msgid "Slow roll-off"
 msgstr "Медленный спад"
 
-#: translation_catalog.py:126
+#: shanling_control/translation_catalog.py:126
 msgid "Standby timeout"
 msgstr "Таймер ожидания"
 
-#: translation_catalog.py:127
+#: shanling_control/translation_catalog.py:127
 msgid "SyncLink"
 msgstr "SyncLink"
 
-#: translation_catalog.py:128
+#: shanling_control/translation_catalog.py:128
 msgid "System volume"
 msgstr "Системная громкость"
 
-#: translation_catalog.py:129
+#: shanling_control/translation_catalog.py:129
 msgid ""
 "The firmware does not expose a full settings readback; values are cached "
 "locally."
@@ -628,147 +628,150 @@ msgstr ""
 "Прошивка не предоставляет полное чтение настроек; значения сохраняются "
 "локально."
 
-#: translation_catalog.py:130
+#: shanling_control/translation_catalog.py:130
 msgid "Theme 1"
 msgstr "Тема 1"
 
-#: translation_catalog.py:131
+#: shanling_control/translation_catalog.py:131
 msgid "Theme 2"
 msgstr "Тема 2"
 
-#: translation_catalog.py:132
+#: shanling_control/translation_catalog.py:132
 msgid "Theme 3"
 msgstr "Тема 3"
 
-#: translation_catalog.py:133
+#: shanling_control/translation_catalog.py:133
 msgid "Theme 4"
 msgstr "Тема 4"
 
-#: translation_catalog.py:134
+#: shanling_control/translation_catalog.py:134
 msgid "Theme 5"
 msgstr "Тема 5"
 
-#: translation_catalog.py:135
+#: shanling_control/translation_catalog.py:135
 msgid "Theme 6"
 msgstr "Тема 6"
 
-#: translation_catalog.py:136
+#: shanling_control/translation_catalog.py:136
 msgid "Theme 7"
 msgstr "Тема 7"
 
-#: translation_catalog.py:137
+#: shanling_control/translation_catalog.py:137
 msgid "Theme 8"
 msgstr "Тема 8"
 
-#: translation_catalog.py:138
+#: shanling_control/translation_catalog.py:138
 msgid "Theme blue"
 msgstr "Синий компонент темы"
 
-#: translation_catalog.py:139
+#: shanling_control/translation_catalog.py:139
 msgid "Theme color"
 msgstr "Цвет темы"
 
-#: translation_catalog.py:140
+#: shanling_control/translation_catalog.py:140
 msgid "Theme green"
 msgstr "Зелёный компонент темы"
 
-#: translation_catalog.py:141
+#: shanling_control/translation_catalog.py:141
 msgid "Theme red"
 msgstr "Красный компонент темы"
 
-#: translation_catalog.py:142
+#: shanling_control/translation_catalog.py:142
 msgid "USB Audio Class 1"
 msgstr "USB Audio Class 1"
 
-#: translation_catalog.py:143
+#: shanling_control/translation_catalog.py:143
 msgid "USB Audio Class 2"
 msgstr "USB Audio Class 2"
 
-#: translation_catalog.py:144
+#: shanling_control/translation_catalog.py:144
 msgid "USB audio mode"
 msgstr "Режим USB-аудио"
 
-#: translation_catalog.py:145
+#: shanling_control/translation_catalog.py:145
 msgid "USB charging"
 msgstr "Зарядка по USB"
 
-#: translation_catalog.py:146
+#: shanling_control/translation_catalog.py:146
 msgid "Vendor control (auto-detected revision)"
 msgstr "Vendor-управление (ревизия определяется автоматически)"
 
-#: translation_catalog.py:147
+#: shanling_control/translation_catalog.py:147
 msgid "Vendor control (C7 A3)"
 msgstr "Vendor-управление (C7 A3)"
 
-#: translation_catalog.py:148
+#: shanling_control/translation_catalog.py:148
 msgid "Vendor control (C7 A5)"
 msgstr "Vendor-управление (C7 A5)"
 
-#: usb_access.py:86
+#: shanling_control/usb_access.py:89
 msgid "A trusted setfacl executable was not found. Install the acl package"
 msgstr "Не найден доверенный исполняемый файл setfacl. Установите пакет acl"
 
-#: usb_access.py:89
+#: shanling_control/usb_access.py:92
 #, python-brace-format
 msgid "A trusted {name} executable was not found"
 msgstr "Не найден доверенный исполняемый файл {name}"
 
-#: usb_access.py:102
+#: shanling_control/usb_access.py:105
 msgid "The USB bus or device address is invalid"
 msgstr "Недопустимый номер USB-шины или адрес устройства"
 
-#: usb_access.py:135
+#: shanling_control/usb_access.py:138
 #, python-brace-format
 msgid "Refusing an invalid USB device path: {node}"
 msgstr "Отклонён недопустимый путь USB-устройства: {node}"
 
-#: usb_access.py:139
+#: shanling_control/usb_access.py:142
 msgid "The selected USB address changed"
 msgstr "Адрес выбранного USB-устройства изменился"
 
-#: usb_access.py:146
+#: shanling_control/usb_access.py:149
 #, python-brace-format
 msgid "Could not inspect {node}: {error}"
 msgstr "Не удалось проверить {node}: {error}"
 
-#: usb_access.py:149
+#: shanling_control/usb_access.py:152
 msgid "The selected path is not a USB character device"
 msgstr "Выбранный путь не является символьным USB-устройством"
 
-#: usb_access.py:154
+#: shanling_control/usb_access.py:157
 msgid "The selected path is not the expected USB device node"
 msgstr "Выбранный путь не соответствует ожидаемому узлу USB-устройства"
 
-#: usb_access.py:157
+#: shanling_control/usb_access.py:160
 msgid "The selected USB device is no longer connected"
 msgstr "Выбранное USB-устройство больше не подключено"
 
-#: usb_access.py:161
+#: shanling_control/usb_access.py:164
 msgid "The USB address now belongs to another device"
 msgstr "USB-адрес теперь принадлежит другому устройству"
 
-#: usb_access.py:299
+#: shanling_control/usb_access.py:221
+msgid "The privileged authorization helper was not found"
+msgstr "Привилегированный помощник авторизации не найден"
+
+#: shanling_control/usb_access.py:265
 msgid "Could not determine the current login user"
 msgstr "Не удалось определить текущего пользователя"
 
-#: usb_access.py:314
+#: shanling_control/usb_access.py:280
 #, python-brace-format
 msgid "Could not start PolicyKit: {error}"
 msgstr "Не удалось запустить PolicyKit: {error}"
 
-#: usb_access.py:321 usb_access.py:330
+#: shanling_control/usb_access.py:287 shanling_control/usb_access.py:296
 msgid "Authorization was cancelled"
 msgstr "Авторизация отменена"
 
-#: usb_access.py:324
+#: shanling_control/usb_access.py:290
 msgid "The authorization request timed out"
 msgstr "Истекло время ожидания авторизации"
 
-#: usb_access.py:333
+#: shanling_control/usb_access.py:299
 msgid "Could not grant USB access"
 msgstr "Не удалось предоставить доступ к USB"
 
-#: usb_access.py:343
+#: shanling_control/usb_access.py:312
 msgid "PolicyKit completed, but the USB device is still not accessible"
 msgstr "PolicyKit завершил работу, но USB-устройство всё ещё недоступно"
-
