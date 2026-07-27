@@ -7,15 +7,15 @@ jobs:
   - job: copr_build
     trigger: pull_request
     targets:
-      - fedora-42-x86_64
-      - fedora-43-x86_64
-      - fedora-rawhide-x86_64
+      # Alias, not a list of versions: it tracks every supported Fedora plus
+      # rawhide by itself, so releases going EOL never leave this file stale.
+      - fedora-all-x86_64
 
   - job: copr_build
     trigger: release
     owner: pryid
     project: shanling-control
     targets:
-      - fedora-42-x86_64
-      - fedora-43-x86_64
-      - fedora-rawhide-x86_64
+      # Alias, not a list of versions: it tracks every supported Fedora plus
+      # rawhide by itself, so releases going EOL never leave this file stale.
+      - fedora-all-x86_64

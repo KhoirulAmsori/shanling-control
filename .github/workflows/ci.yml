@@ -8,7 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    container: fedora:43
+    container: fedora:latest
     steps:
       - name: Install dependencies
         run: >
