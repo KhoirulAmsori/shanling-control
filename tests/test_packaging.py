@@ -130,6 +130,28 @@ class DesktopAssetTests(unittest.TestCase):
         self.assertIn(f"Icon={APP_ID}\n", text)
         self.assertIn(f"Name={APP_NAME}\n", text)
 
+    def test_desktop_entry_declares_one_main_category(self) -> None:
+        """Two main categories make the launcher appear twice in the menu."""
+
+        from shanling_control import APP_ID
+
+        text = (ROOT / "data" / f"{APP_ID}.desktop").read_text(encoding="utf-8")
+        line = next(l for l in text.splitlines() if l.startswith("Categories="))
+        entries = [e for e in line.split("=", 1)[1].split(";") if e]
+        main = {
+            "AudioVideo", "Audio", "Video", "Development", "Education", "Game",
+            "Graphics", "Network", "Office", "Science", "Settings", "System",
+            "Utility",
+        }
+        registered = {"AudioVideo", "Development", "Education", "Game", "Graphics",
+                      "Network", "Office", "Science", "Settings", "System", "Utility"}
+        self.assertEqual(
+            len(registered.intersection(entries)),
+            1,
+            f"expected exactly one main category, got {sorted(registered.intersection(entries))}",
+        )
+        self.assertTrue(set(entries).issubset(main | {"HardwareSettings"}))
+
     def test_metainfo_declares_the_application_id_and_launchable(self) -> None:
         from shanling_control import APP_ID, APP_VERSION
 
